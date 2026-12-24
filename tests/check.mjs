@@ -16,8 +16,11 @@ for(const route of ['privacy','terms']){
  const html=readFileSync('apps/web/'+route+'/index.html','utf8');
  assert(html.includes('审核草案') && html.includes('lang="en"') && html.includes('name="robots" content="noindex"'));
  assert(!/<script\b/i.test(html));
- assert(readFileSync('apps/web/src/main.tsx','utf8').includes('href="/'+route+'/"'));
+ assert(readFileSync('apps/web/src/page.tsx','utf8').includes('href="/'+route+'/"'));
 }
+assert(readFileSync('apps/web/src/page.tsx','utf8').includes('Google 等第三方账号登录'));
+assert(readFileSync('apps/web/package.json','utf8').includes('scripts/prerender.mjs'));
+assert.equal(readFileSync('apps/web/public/robots.txt','utf8'),'User-agent: *\nDisallow:\n');
 assert.equal(readdirSync('apps/identity/src/pages').length,10);
 assert(readFileSync('apps/identity/src/pages/privacy.zh.html','utf8').includes('草案'));
 assert(readFileSync('apps/demo/src/shell.html','utf8').includes('SIMULATION'));

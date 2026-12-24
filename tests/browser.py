@@ -37,6 +37,14 @@ with sync_playwright() as p:
             page.locator('h1').wait_for()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(app,w,page.evaluate('document.documentElement.scrollWidth'))
             if w in [1440,390]:page.screenshot(path=str(out/f'{app}-{w}.png'),full_page=True)
+    # The production homepage must also work in a browser with JavaScript disabled.
+    static_page=browser.new_page(java_script_enabled=False)
+    response=static_page.goto(servers['web']+'/')
+    assert response.status==200 and static_page.locator('main h1').count()==1
+    assert static_page.locator('script').count()==0
+    static_page.locator('footer').get_by_role('link',name='隐私政策').click()
+    assert static_page.locator('h1').inner_text()=='隐私政策'
+    static_page.close()
     for w in [1440,390,320]:
         page.set_viewport_size({'width':w,'height':900})
         for route,label in [('privacy','隐私政策'),('terms','服务条款')]:

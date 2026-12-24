@@ -19,3 +19,10 @@
 - [ ] 本地 Chromium 运行环境缺失二进制，Playwright 下载返回 403；浏览器回归仍待验证。
 - [ ] 运营者确认主体、支持/隐私邮箱、实际 Identity 处理规则、正式生效日期；正式批准后去掉 draft/noindex。不能提前提交 OAuth 审核。
 - [ ] vlb.cn DNS/TLS 切换与已有业务域名回归。
+
+## Web 1.1.1 — 静态首页
+- [x] 首页使用 React 构建时预渲染成完整 HTML，生产不需要 JS；增加 Identity 登录用途说明、直接隐私入口、robots.txt。
+- [x] make setup（指定工作区可写 pnpm store）、make check、make build 全部通过；本地 HTTP 验证首页、双法律路由及其尾斜杠跳转、CSS/图片资源及 robots.txt 200、未知路径 404；首页/法律页均无 script。
+- [x] 首页与法律 CSS 的 SHA256 与 1.1.0 构建一致。
+- [ ] Playwright 浏览器复验未完成：Chromium 启动脚本存在，但真实二进制缺失；新增无 JS 浏览器测试供可用环境执行。
+- [ ] Google Search Console 实际网址测试、正式政策确认及最终审核；未变更 Dex/Casdoor 或其认证流程。

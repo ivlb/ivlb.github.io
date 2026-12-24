@@ -38,3 +38,7 @@ build 后 cd deploy；cp .env.example .env，填写实际审核确认 Caddy 固�
 参考：https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 
 官网条款与隐私路由是静态 HTML，无需 SPA 回退或新增 API。正式政策的运营主体、联系邮箱、生效日期及身份服务的实际数据处理仍需运营者确认；保留审核标识和 noindex，不用于 Google OAuth 正式审核。
+
+### Google 品牌审核入口验证
+
+Web 1.1.1 生产首页预渲染完整 HTML，robots.txt 明确允许抓取；从公网检查 GET、HEAD、TLS、静态资源及隐私链接。Search Console 的「网址检查 → 测试实际网址」用于识别 Google 真实抓取错误，而非仅模拟 User-Agent。隐私和条款未确认前保留 noindex 草案，不能声称审核已通过。
