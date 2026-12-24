@@ -1,0 +1,20 @@
+{
+  admin off
+  auto_https off
+}
+:8080 {
+  root * /srv/web
+  respond /healthz 200
+  file_server
+}
+:8081 {
+  root * /srv/demo
+  respond /healthz 200
+  file_server
+}
+:8082 {
+  route {
+    import /etc/caddy/identity.local
+    respond "Casdoor not connected in preview" 404
+  }
+}

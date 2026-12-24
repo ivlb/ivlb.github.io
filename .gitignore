@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.ssr/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+release/
+docs/qa/web-offline-preview.html

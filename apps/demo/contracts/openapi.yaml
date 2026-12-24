@@ -1,0 +1,375 @@
+openapi: 3.1.0
+info:
+  title: VLB virtual Demo API
+  version: 1.0.0
+  description: Browser-only request semantics. Not a remotely reachable service; no
+    actual transport in this release.
+servers:
+- url: https://demo.invalid
+  description: Reserved illustrative host; not deployed
+paths:
+  /api/demo/v1/novastack/pipeline:
+    get:
+      operationId: novastack_pipeline_get
+      summary: novastack pipeline (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/novastack/release:
+    get:
+      operationId: novastack_release_get
+      summary: novastack release (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/novastack/servers:
+    get:
+      operationId: novastack_servers_get
+      summary: novastack servers (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/xfer/routes:
+    get:
+      operationId: xfer_routes_get
+      summary: xfer routes (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/xfer/jobs:
+    get:
+      operationId: xfer_jobs_get
+      summary: xfer jobs (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/xfer/events:
+    get:
+      operationId: xfer_events_get
+      summary: xfer events (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/aistd/create:
+    get:
+      operationId: aistd_create_get
+      summary: aistd create (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/aistd/doctor:
+    get:
+      operationId: aistd_doctor_get
+      summary: aistd doctor (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/aistd/standards:
+    get:
+      operationId: aistd_standards_get
+      summary: aistd standards (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/novastack/run:
+    post:
+      operationId: novastack_run_post
+      summary: novastack run (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/novastack/publish:
+    post:
+      operationId: novastack_publish_post
+      summary: novastack publish (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/novastack/reset:
+    post:
+      operationId: novastack_reset_post
+      summary: novastack reset (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/xfer/enqueue:
+    post:
+      operationId: xfer_enqueue_post
+      summary: xfer enqueue (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/xfer/retry:
+    post:
+      operationId: xfer_retry_post
+      summary: xfer retry (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/xfer/reset:
+    post:
+      operationId: xfer_reset_post
+      summary: xfer reset (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/aistd/preview:
+    post:
+      operationId: aistd_preview_post
+      summary: aistd preview (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '422':
+          description: Invalid name
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              - targets
+              properties:
+                name:
+                  type: string
+                  pattern: ^[a-z][a-z0-9-]{0,47}$
+                targets:
+                  enum:
+                  - api,web
+                  - admin
+                api:
+                  enum:
+                  - go
+                  - nestjs
+                web:
+                  enum:
+                  - react
+                  - vue
+                admin:
+                  enum:
+                  - vben
+                  - soybean
+              additionalProperties: false
+  /api/demo/v1/aistd/doctor-run:
+    post:
+      operationId: aistd_doctor_run_post
+      summary: aistd doctor-run (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /api/demo/v1/aistd/reset:
+    post:
+      operationId: aistd_reset_post
+      summary: aistd reset (virtual only)
+      responses:
+        '200':
+          description: Mock success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        '503':
+          description: Injected failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+components:
+  schemas:
+    Envelope:
+      type: object
+      required:
+      - mock
+      properties:
+        mock:
+          const: true
+        scenario:
+          enum:
+          - normal
+          - empty
+          - error
+        data: {}
+        code:
+          type: string
+        message:
+          type: string
+        reset:
+          type: boolean
+        scope:
+          type: string

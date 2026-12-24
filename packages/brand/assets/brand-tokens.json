@@ -1,0 +1,9 @@
+{
+  "brand": {
+    "orange": "#FF6819",
+    "carbon": "#242424",
+    "warmWhite": "#FAF8F4",
+    "darkForeground": "#F7F5F1"
+  },
+  "version": "1.0"
+}

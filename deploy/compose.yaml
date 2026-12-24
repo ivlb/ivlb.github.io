@@ -1,0 +1,21 @@
+name: vlb-static-preview
+services:
+  caddy:
+    image: ${CADDY_IMAGE:?Set a verified version and sha256 digest}
+    ports:
+      - "127.0.0.1:18080:8080"
+      - "127.0.0.1:18081:8081"
+      - "127.0.0.1:18082:8082"
+    volumes:
+      - ../apps/web/dist:/srv/web:ro
+      - ../apps/demo/dist:/srv/demo:ro
+      - ../apps/identity/dist:/srv/identity:ro
+      - ./caddy/Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - ./caddy/identity.local.caddy:/etc/caddy/identity.local:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/data, /config, /tmp]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64

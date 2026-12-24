@@ -1,0 +1,10 @@
+# Reference: runner must provide Node 24.24.0, pnpm 11.25.0 and make.
+stages: [check]
+check:
+  stage: check
+  tags: [vlb-node24]
+  script:
+    - make setup
+    - make audit
+    - make check
+    - make build

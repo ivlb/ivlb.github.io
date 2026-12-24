@@ -1,0 +1,17 @@
+{
+  "name": "vlb",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @vlb/web dev",
+    "dev:demo": "pnpm --filter @vlb/demo dev",
+    "dev:identity": "pnpm --filter @vlb/identity dev",
+    "check": "pnpm -r --if-present check && node tests/check.mjs",
+    "build": "pnpm -r --if-present build",
+    "test:e2e": "python3 tests/browser.py"
+  }
+}

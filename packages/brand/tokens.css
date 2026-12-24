@@ -1,0 +1,15 @@
+:root {
+  --vlb-orange:#FF6819;
+  --vlb-carbon:#242424;
+  --vlb-paper:#FAF8F4;
+  --vlb-dark-foreground:#F7F5F1;
+  --vlb-white:#fff;
+  --vlb-muted:#64615c;
+  --vlb-line:#dedbd5;
+  --vlb-accent-text:#a43d00;
+  --vlb-success:#17664b;
+  --vlb-warning:#935300;
+  --vlb-danger:#a82626;
+  --vlb-radius:6px;
+  --vlb-font:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}

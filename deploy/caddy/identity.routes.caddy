@@ -1,0 +1,33 @@
+# Candidate ONLY: import INSIDE existing auth.vlb.cn route BEFORE the existing Casdoor fallback.
+# Do not replace existing Casdoor upstream, headers, TLS or auth/OIDC routing.
+# Root takeover requires real OAuth/Headplane regression; until approved keep current config.
+@vlbIdentityAssets path /identity-assets/*
+handle @vlbIdentityAssets {
+  root * /srv/vlb/identity
+  header X-Content-Type-Options nosniff
+  file_server
+}
+@vlbIdentityEN {
+  path / /about /privacy /terms /contact
+  query lang=en
+}
+handle @vlbIdentityEN {
+  root * /srv/vlb/identity
+  route {
+    @homeEN path /
+    rewrite @homeEN /home
+    rewrite * {path}.en.html
+    file_server
+  }
+}
+@vlbIdentityZH path / /about /privacy /terms /contact
+handle @vlbIdentityZH {
+  root * /srv/vlb/identity
+  route {
+    @homeZH path /
+    rewrite @homeZH /home
+    rewrite * {path}.zh.html
+    file_server
+  }
+}
+# Existing catch-all reverse_proxy MUST be retained unchanged after this import.

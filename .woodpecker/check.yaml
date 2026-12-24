@@ -1,0 +1,12 @@
+# Reference: replace with approved pinned image digest before enabling.
+when:
+  - event: [push, pull_request, manual, tag]
+steps:
+  - name: check
+    image: node:24.24.0-bookworm
+    commands:
+      - npm install --global pnpm@11.25.0
+      - make setup
+      - make audit
+      - make check
+      - make build

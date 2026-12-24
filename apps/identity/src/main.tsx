@@ -1,0 +1,11 @@
+import {createRoot} from 'react-dom/client';
+import '@vlb/brand/tokens.css';
+import icon from '@vlb/brand/assets/vlb-icon.svg';
+import {IdentityPage,routeFromURL,getPage} from './page';
+import './style.css';
+const route=routeFromURL(location.pathname);
+const lang=new URLSearchParams(location.search).get('lang')==='en'?'en':'zh';
+document.documentElement.lang=lang==='en'?'en':'zh-CN';
+const f=document.createElement('link');f.rel='icon';f.href=icon;document.head.append(f);
+if(route)document.title=getPage(route,lang).title;
+createRoot(document.getElementById('root')!).render(route?<IdentityPage route={route} lang={lang}/>:<main><h1>404</h1><a href="/">VLB Identity</a></main>);

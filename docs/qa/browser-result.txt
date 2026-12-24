@@ -1,0 +1,2 @@
+Console errors: []
+PASS: web/demo/identity 1440/768/390/320, demo actions/reset, 10 identity static pages, no external requests or JS errors.

@@ -1,0 +1,89 @@
+{
+  "novastack": {
+    "projects": [
+      {
+        "name": "edge-api",
+        "branch": "dev",
+        "id": "demo-pipeline-001",
+        "status": "成功"
+      },
+      {
+        "name": "web-console",
+        "branch": "main",
+        "id": "demo-pipeline-002",
+        "status": "等待"
+      }
+    ],
+    "releases": [
+      {
+        "name": "edge-api",
+        "tag": "v1.2.0",
+        "status": "待发布"
+      },
+      {
+        "name": "web-console",
+        "tag": "v0.8.4",
+        "status": "已归档"
+      }
+    ],
+    "servers": [
+      {
+        "name": "build-node-demo",
+        "addr": "192.0.2.10",
+        "status": "模拟在线"
+      },
+      {
+        "name": "deploy-node-demo",
+        "addr": "192.0.2.20",
+        "status": "模拟在线"
+      }
+    ]
+  },
+  "xfer": {
+    "routes": [
+      {
+        "name": "Harbor → Zot",
+        "source": "harbor.example.invalid/demo",
+        "target": "zot.example.invalid/demo",
+        "status": "已启用"
+      },
+      {
+        "name": "Zot → Mirror",
+        "source": "zot.example.invalid/demo",
+        "target": "mirror.example.invalid/demo",
+        "status": "已启用"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "demo-job-001",
+        "name": "demo/edge-api:v1.2.0",
+        "status": "成功"
+      },
+      {
+        "id": "demo-job-002",
+        "name": "demo/web:v0.8.4",
+        "status": "失败"
+      }
+    ],
+    "events": [
+      "收到模拟 OCI 事件",
+      "校验路由完成",
+      "模拟任务 demo-job-001 完成"
+    ]
+  },
+  "aistd": {
+    "snapshots": [
+      {
+        "name": "engineering-v1.0.zip",
+        "hash": "6cad0f6013e8ce7c925041b9d7ad8913d404e184e2828d711bf03edbaadf6cc6"
+      },
+      {
+        "name": "visual-v1.0.zip",
+        "hash": "f18ea62a1cb552a43b31e560d03519757523dab819784748eb597bb1b8c757e5"
+      }
+    ],
+    "checks": [],
+    "preview": null
+  }
+}

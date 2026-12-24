@@ -1,0 +1,25 @@
+# Merge into existing Caddy config; never duplicate a host.
+# Paths are inside Caddy's filesystem; mount directories read-only if containerized.
+(vlb_static_headers) {
+  header {
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+    X-Frame-Options DENY
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}
+vlb.cn {
+  root * /srv/vlb/web
+  import vlb_static_headers
+  respond /healthz 200
+  file_server
+}
+demo.vlb.cn {
+  root * /srv/vlb/demo
+  import vlb_static_headers
+  # Legacy demo sets inline element styles; allow only style attributes for this static origin.
+  header Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  respond /healthz 200
+  file_server
+}
