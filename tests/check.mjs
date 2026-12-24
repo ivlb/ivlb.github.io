@@ -12,6 +12,12 @@ for(const app of ['web','demo','identity']){
 for(const [name,expected] of [['engineering','6cad0f6013e8ce7c925041b9d7ad8913d404e184e2828d711bf03edbaadf6cc6'],['visual','f18ea62a1cb552a43b31e560d03519757523dab819784748eb597bb1b8c757e5']]){
  assert.equal(createHash('sha256').update(readFileSync('docs/standards/'+name+'-v1.0.zip')).digest('hex'),expected);
 }
+for(const route of ['privacy','terms']){
+ const html=readFileSync('apps/web/'+route+'/index.html','utf8');
+ assert(html.includes('审核草案') && html.includes('lang="en"') && html.includes('name="robots" content="noindex"'));
+ assert(!/<script\b/i.test(html));
+ assert(readFileSync('apps/web/src/main.tsx','utf8').includes('href="/'+route+'/"'));
+}
 assert.equal(readdirSync('apps/identity/src/pages').length,10);
 assert(readFileSync('apps/identity/src/pages/privacy.zh.html','utf8').includes('草案'));
 assert(readFileSync('apps/demo/src/shell.html','utf8').includes('SIMULATION'));

@@ -27,3 +27,14 @@ build 后 cd deploy；cp .env.example .env，填写实际审核确认 Caddy 固�
 ## 5. 品牌官网 GitHub Pages（选用）
 
 在 ivlb/ivlb.github.io 的 Settings → Pages 中选择 GitHub Actions；.github/workflows/pages.yml 仅发布 apps/web/dist。首次设置后手动 Run workflow，验收默认站点，再在 Settings → Pages 添加 vlb.cn 并核验域名所有权/DNS/TLS。禁止将 Identity 草案或 Demo 上传到同一个 Pages 发布物。现有 Caddy 继续承接 demo.vlb.cn、auth.vlb.cn。
+
+### vlb.cn 自定义域
+
+1. 先核对既有子域的 Pages 归属，再在 ivlb 的组织 Pages 设置中发起域名验证，按 GitHub 生成的 TXT 值配置 DNS（不要自行猜测值）。
+2. 仓库 Settings → Pages → Custom domain 填写 vlb.cn。GitHub Actions 发布不需要在源码中添加 CNAME 文件。
+3. DNS 根记录 @ 的 A 值按 GitHub 官方文档配置（185.199.108.153、185.199.109.153、185.199.110.153、185.199.111.153）；如使用 www，设置 CNAME 为 ivlb.github.io。替换冲突的旧根/www 记录，保留其它业务子域与邮件记录；若存在原有域名绑定或指向根域名的业务别名，先迁移/确认相应入口，不把通配记录指向 Pages。
+4. DNS 检查通过后启用 Enforce HTTPS，检查首页、/privacy/、/terms/、404 和现有各业务子域。必要时恢复旧 DNS 和 Pages 绑定。
+
+参考：https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+
+官网条款与隐私路由是静态 HTML，无需 SPA 回退或新增 API。正式政策的运营主体、联系邮箱、生效日期及身份服务的实际数据处理仍需运营者确认；保留审核标识和 noindex，不用于 Google OAuth 正式审核。

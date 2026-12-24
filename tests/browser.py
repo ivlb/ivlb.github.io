@@ -37,6 +37,19 @@ with sync_playwright() as p:
             page.locator('h1').wait_for()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(app,w,page.evaluate('document.documentElement.scrollWidth'))
             if w in [1440,390]:page.screenshot(path=str(out/f'{app}-{w}.png'),full_page=True)
+    for w in [1440,390,320]:
+        page.set_viewport_size({'width':w,'height':900})
+        for route,label in [('privacy','隐私政策'),('terms','服务条款')]:
+            page.goto(servers['web']+'/')
+            page.locator('footer').get_by_role('link',name=label).click()
+            assert page.url.endswith('/'+route+'/')
+            assert page.locator('h1').inner_text()==label
+            assert page.locator('script').count()==0
+            assert page.locator('meta[name=robots]').get_attribute('content')=='noindex'
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert page.locator('header img').evaluate('(img) => img.complete && img.naturalWidth > 0')
+            response=page.goto(servers['web']+'/'+route)
+            assert response.status==200 and page.url.endswith('/'+route+'/')
     page.set_viewport_size({'width':1440,'height':900})
     page.goto(servers['demo'])
     page.get_by_role('button',name='运行模拟流水线').click()
