@@ -26,3 +26,9 @@
 - [x] 首页与法律 CSS 的 SHA256 与 1.1.0 构建一致。
 - [ ] Playwright 浏览器复验未完成：Chromium 启动脚本存在，但真实二进制缺失；新增无 JS 浏览器测试供可用环境执行。
 - [ ] Google Search Console 实际网址测试、正式政策确认及最终审核；未变更 Dex/Casdoor 或其认证流程。
+
+## Web 1.1.2 — VLB 正式政策
+- [x] 运营者确认 VLB、support@vlb.cn、Google 仅基本账号资料；更新官网与 VLB Identity 中英政策和条款，去掉审核标志、noindex。
+- [x] make setup、make check、make build-web 均通过；本地 HTTP 检查完整 HTML/双语联系、无 JS/noindex、尾斜杠、资源、robots.txt 与 404。
+- [ ] 运营者须持续履行正式政策承诺，包括邮箱处理账号/数据删除请求、最低限度数据保留、授权及数据用途限制，核对实际认证配置与日志/备份生命周期。未访问生产账号数据库或验证删除、保留流程。
+- [ ] 自建服务器更新与 Google 品牌最终审核。未改动 auth.vlb.cn、Dex、Casdoor 或 Identity 候选草案。

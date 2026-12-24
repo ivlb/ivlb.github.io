@@ -37,8 +37,8 @@ build 后 cd deploy；cp .env.example .env，填写实际审核确认 Caddy 固�
 
 参考：https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 
-官网条款与隐私路由是静态 HTML，无需 SPA 回退或新增 API。正式政策的运营主体、联系邮箱、生效日期及身份服务的实际数据处理仍需运营者确认；保留审核标识和 noindex，不用于 Google OAuth 正式审核。
+官网条款与隐私路由是静态 HTML，无需 SPA 回退或新增 API。Web 1.1.2 按运营者确认的 VLB、support@vlb.cn 与 Google 基本账号资料范围，发布覆盖官网及 VLB Identity 的中英文政策，移除 noindex 与审核标识。政策所载的用途限制、数据保留与人工删除请求机制需要运营者实际执行，并在授权范围发生变化前更新。auth.vlb.cn 认证服务和旧 Identity 候选草案不在本次部署范围。
 
 ### Google 品牌审核入口验证
 
-Web 1.1.1 生产首页预渲染完整 HTML，robots.txt 明确允许抓取；从公网检查 GET、HEAD、TLS、静态资源及隐私链接。Search Console 的「网址检查 → 测试实际网址」用于识别 Google 真实抓取错误，而非仅模拟 User-Agent。隐私和条款未确认前保留 noindex 草案，不能声称审核已通过。
+Web 1.1.1 生产首页预渲染完整 HTML，robots.txt 明确允许抓取；从公网检查 GET、HEAD、TLS、静态资源及隐私链接。Search Console 的「网址检查 → 测试实际网址」用于识别 Google 真实抓取错误，而非仅模拟 User-Agent。1.1.2 公开法律页已去掉草案 noindex：使用最终路径 https://vlb.cn/privacy/、https://vlb.cn/terms/ 复测；Search Console 可抓取、可索引和 OAuth 审核通过是三个不同结论。

@@ -14,10 +14,13 @@ for(const [name,expected] of [['engineering','6cad0f6013e8ce7c925041b9d7ad8913d4
 }
 for(const route of ['privacy','terms']){
  const html=readFileSync('apps/web/'+route+'/index.html','utf8');
- assert(html.includes('审核草案') && html.includes('lang="en"') && html.includes('name="robots" content="noindex"'));
+ assert(html.includes('lang="en"') && html.includes('support@vlb.cn') && html.includes('datetime="2026-12-24"'));
+ assert(!html.includes('noindex') && !html.includes('审核草案'));
  assert(!/<script\b/i.test(html));
  assert(readFileSync('apps/web/src/page.tsx','utf8').includes('href="/'+route+'/"'));
 }
+const privacy=readFileSync('apps/web/privacy/index.html','utf8');
+for(const statement of ['Google API Services User Data Policy','Gmail','Google Drive','Retention, deletion and revocation','https://myaccount.google.com/connections','mailto:support@vlb.cn']) assert(privacy.includes(statement),statement);
 assert(readFileSync('apps/web/src/page.tsx','utf8').includes('Google 等第三方账号登录'));
 assert(readFileSync('apps/web/package.json','utf8').includes('scripts/prerender.mjs'));
 assert.equal(readFileSync('apps/web/public/robots.txt','utf8'),'User-agent: *\nDisallow:\n');

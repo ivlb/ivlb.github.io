@@ -53,7 +53,8 @@ with sync_playwright() as p:
             assert page.url.endswith('/'+route+'/')
             assert page.locator('h1').inner_text()==label
             assert page.locator('script').count()==0
-            assert page.locator('meta[name=robots]').get_attribute('content')=='noindex'
+            assert page.locator('meta[name=robots][content*=noindex]').count()==0
+            assert page.locator('a[href="mailto:support@vlb.cn"]').count()>0
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             assert page.locator('header img').evaluate('(img) => img.complete && img.naturalWidth > 0')
             response=page.goto(servers['web']+'/'+route)
